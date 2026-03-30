@@ -1,0 +1,1320 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈浩 · 资深动态视觉设计师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" /></noscript>
+<style>
+    /* ============================================================
+       RESET & VARIABLES
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #7C5CFF;
+      --primary-light: rgba(124,92,255,0.12);
+      --primary-border: rgba(124,92,255,0.3);
+      
+      --bg: #FAFAFA;
+      --surface: rgba(255,255,255,0.85);
+      --border: rgba(200,190,230,0.4);
+      --text: #1A1A2E;
+      --text-secondary: #4A4860;
+      --muted: #8B85A8;
+      
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      
+      --shadow-card: 0 4px 24px rgba(150,140,200,0.08);
+      --shadow-hover: 0 12px 40px rgba(124,92,255,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       ANIMATED GRADIENT BACKGROUND (GPU加速，流畅不卡顿)
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      z-index: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(201,184,255,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 80% 20%, rgba(255,174,201,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 70% at 50% 80%, rgba(168,216,255,0.12) 0%, transparent 60%);
+      animation: gradientShift 20s ease-in-out infinite;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      25% {
+        transform: translate(2%, 1%) scale(1.05);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate(-1%, 2%) scale(1.02);
+        opacity: 1;
+      }
+      75% {
+        transform: translate(1%, -1%) scale(1.03);
+        opacity: 0.98;
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 32px 100px;
+    }
+
+    /* ============================================================
+       HEADER / HERO
+    ============================================================ */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left {
+      flex: 1;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .header-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .header-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .header-intro {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .header-stat {
+      text-align: center;
+      padding: 20px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+    }
+
+    .header-stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .header-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       MAIN LAYOUT GRID
+    ============================================================ */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ============================================================
+       CARD BASE
+    ============================================================ */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-title-icon {
+      width: 8px; height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    /* ============================================================
+       SECTION LABEL
+    ============================================================ */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .section-label .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Behance引导按钮 */
+    .cta-button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #1769ff 0%, #0056ff 100%);
+      border-radius: 14px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(23,105,255,0.3);
+    }
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(23,105,255,0.45);
+    }
+    .cta-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .cta-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cta-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .cta-subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .cta-button .cta-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ============================================================
+       WORK EXPERIENCE
+    ============================================================ */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .exp-item {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary) 0%, rgba(124,92,255,0.2) 100%);
+    }
+
+    .exp-item::after {
+      content: '';
+      position: absolute;
+      left: -4px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 16px rgba(124,92,255,0.5);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-date {
+      font-size: 12px;
+      color: white;
+      background: var(--primary);
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       SKILLS
+    ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .skill-group {
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .skill-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .skill-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-icon-wrap {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .skill-icon-wrap:hover {
+      transform: scale(1.15) translateY(-3px);
+      box-shadow: 0 8px 24px rgba(124,92,255,0.3);
+    }
+
+    .skill-icon-wrap svg,
+    .skill-icon-wrap img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .skill-name {
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       PORTFOLIO
+    ============================================================ */
+    .portfolio-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .portfolio-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .portfolio-tag {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* 单个视频（独立展示） */
+    .video-single {
+      margin-bottom: 24px;
+    }
+
+    /* 分P切换导航 */
+    .video-parts-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .part-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.6);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .part-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .part-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 16px rgba(124,92,255,0.35);
+    }
+
+    /* 控制行布局 */
+    .video-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* 自动播放按钮 */
+    .autoplay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .autoplay-btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(124,92,255,0.35);
+    }
+    .autoplay-btn.playing {
+      background: var(--primary);
+      color: white;
+    }
+    .autoplay-btn.playing svg {
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    /* 3列视频网格 */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .videos-grid .video-wrapper {
+      margin-bottom: 0;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      /* 固定宽高比容器 */
+      aspect-ratio: 16/10;
+    }
+
+    .portfolio-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,92,255,0.05), rgba(255,174,201,0.05));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1;
+    }
+
+    .portfolio-item:hover::before {
+      opacity: 1;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(124,92,255,0.2);
+      border-color: var(--primary-border);
+    }
+
+    .portfolio-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.95);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox.active { 
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox img.loaded {
+      opacity: 1;
+    }
+    .lightbox-loader {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #7C5CFF;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 36px;
+      color: white;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ============================================================
+       INFO CARDS (Right Column)
+    ============================================================ */
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(200,190,230,0.2);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-icon.primary { background: var(--primary-light); }
+    .info-icon.blue { background: rgba(168,216,255,0.3); }
+    .info-icon.pink { background: rgba(255,174,201,0.3); }
+    .info-icon.green { background: rgba(168,240,216,0.3); }
+
+    .info-content {
+      flex: 1;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .header {
+        flex-direction: column;
+        gap: 24px;
+      }
+      
+      .header-right {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 40px 20px 80px;
+      }
+      
+      .header-name {
+        letter-spacing: -1px;
+      }
+      
+      .header-intro br {
+        display: none;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .video-wrapper {
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* 视频控制行：允许水平滚动 */
+      .video-controls-row {
+        gap: 8px;
+      }
+
+      .autoplay-btn {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .video-parts-nav {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+        white-space: nowrap;
+        padding-bottom: 4px;
+      }
+
+      .video-parts-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .part-btn {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+
+      /* 联系方式单列显示 */
+      .header-right {
+        gap: 12px;
+      }
+
+      .header-stat {
+        padding: 14px 20px;
+      }
+
+      .header-stat-number {
+        font-size: 28px;
+      }
+
+      /* CTA按钮缩小 */
+      .cta-button {
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<div class="page-wrapper">
+
+  <!-- ======== HEADER ======== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-tag">Portfolio · Resume · 2026</div>
+      <h1 class="header-name">陈浩</h1>
+      <div class="header-title">资深动态视觉设计师</div>
+      <p class="header-intro">
+        6年深耕动态视觉与体验设计，全流程独立把控每一帧。<br>
+        用运动的语言讲述品牌故事，以细腻的交互构建沉浸体验。
+      </p>
+    </div>
+    <div class="header-right">
+      <div class="header-stat">
+        <div class="header-stat-number">6+</div>
+        <div class="header-stat-label">年设计经验</div>
+      </div>
+      <div class="header-stat">
+        <div class="header-stat-number">3</div>
+        <div class="header-stat-label">家知名企业</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== MAIN GRID ======== -->
+  <div class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+
+      <!-- WORK EXPERIENCE -->
+      <div class="card">
+        <div class="section-label">
+          <span class="dot"></span>
+          工作经历
+        </div>
+        
+        <div class="exp-list">
+          
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">资深动态视觉设计师</span>
+              <span class="exp-date">2023.08 — 2026.03</span>
+            </div>
+            <div class="exp-company">北京快手科技有限公司</div>
+            <ul class="exp-bullets">
+              <li>主导主站生产社交运营的动效及视觉设计，覆盖亿级用户触点</li>
+              <li>负责对接外部供应商协作，推动需求高质量落地</li>
+              <li>担任项目负责人，统筹活动项目全流程从策划到上线</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">动态设计师</span>
+              <span class="exp-date">2021.11 — 2023.08</span>
+            </div>
+            <div class="exp-company">北京 Seenvision 动态视觉设计事务所</div>
+            <ul class="exp-bullets">
+              <li>参与前期客户 Brief 分析与创意方案提案讨论</li>
+              <li>主导中后期美术渲染制作及成片整合输出</li>
+              <li>对接外包资源，协调制作、验收，助力项目顺利推进</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-title">用户体验设计师</span>
+              <span class="exp-date">2020.05 — 2021.07</span>
+            </div>
+            <div class="exp-company">深圳兰宇网络科技有限公司</div>
+            <ul class="exp-bullets">
+              <li>负责线上线下创意营销活动页设计</li>
+              <li>从整体规划品牌设计方向至画面创意的落地实现</li>
+              <li>协助制定团队 UI 设计规范并推广落地</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="card">
+        <div class="section-label">
+          <span class="dot"></span>
+          专业技能
+        </div>
+
+        <div class="skills-grid">
+          
+          <div class="skill-group">
+            <div class="skill-group-label">核心工具</div>
+            <div class="skill-icons">
+              <!-- PS -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#001D34,#003657);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#001D34"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#31A8FF" font-family="Arial Black" font-weight="900" font-size="22">Ps</text></svg>
+                </div>
+                <span class="skill-name">PS</span>
+              </div>
+              <!-- AE -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#0D0025,#1A0040);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#0D0025"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#9999FF" font-family="Arial Black" font-weight="900" font-size="22">Ae</text></svg>
+                </div>
+                <span class="skill-name">AE</span>
+              </div>
+              <!-- PR -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#0D0D0D,#1C1C1C);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#0D0D0D"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#9999FF" font-family="Arial Black" font-weight="900" font-size="22">Pr</text></svg>
+                </div>
+                <span class="skill-name">PR</span>
+              </div>
+              <!-- C4D -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#1a3a5c,#0d2137);">
+                  <img src="./images/c4d.png" alt="C4D" />
+                </div>
+                <span class="skill-name">C4D</span>
+              </div>
+              <!-- Ai -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#290A00,#3D1000);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#290A00"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#FF9A00" font-family="Arial Black" font-weight="900" font-size="22">Ai</text></svg>
+                </div>
+                <span class="skill-name">AI</span>
+              </div>
+              <!-- Figma -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#1E1E1E,#2C2C2C);">
+                  <svg viewBox="0 0 38 56" fill="none"><path d="M19 28C19 23.0 23.0 19 28 19C33.0 19 37 23.0 37 28C37 33.0 33.0 37 28 37C23.0 37 19 33.0 19 28Z" fill="#1ABCFE"/><path d="M1 47C1 42.0 5.0 38 10 38H19V47C19 52.0 15.0 56 10 56C5.0 56 1 52.0 1 47Z" fill="#0ACF83"/><path d="M19 1V19H28C33.0 19 37 15.0 37 10C37 5.0 33.0 1 28 1H19Z" fill="#FF7262"/><path d="M1 10C1 5.0 5.0 1 10 1H19V19H10C5.0 19 1 15.0 1 10Z" fill="#F24E1E"/><path d="M1 28C1 23.0 5.0 19 10 19H19V37H10C5.0 37 1 33.0 1 28Z" fill="#A259FF"/></svg>
+                </div>
+                <span class="skill-name">Figma</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-label">扩展技能</div>
+            <div class="skill-icons">
+              <!-- Maya -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#1A3A2A,#0D2A1A);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#1A3A2A"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#03ABAB" font-family="Arial Black" font-weight="900" font-size="16">Maya</text></svg>
+                </div>
+                <span class="skill-name">Maya</span>
+              </div>
+              <!-- Blender -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#1A1A2E,#16213E);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#1A1A2E"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#F5792A" font-family="Arial Black" font-weight="900" font-size="16">Blender</text></svg>
+                </div>
+                <span class="skill-name">Blender</span>
+              </div>
+              <!-- Unreal -->
+              <div class="skill-icon-item">
+                <div class="skill-icon-wrap" style="background:linear-gradient(135deg,#0A0A0A,#1A1A1A);">
+                  <svg viewBox="0 0 60 60" fill="none"><rect width="60" height="60" rx="10" fill="#0A0A0A"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Arial Black" font-weight="900" font-size="14">Unreal</text></svg>
+                </div>
+                <span class="skill-name">Unreal</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div class="card">
+        <div class="section-label">
+          <span class="dot"></span>
+          代表作品
+        </div>
+
+        <!-- Behance引导按钮 -->
+        <a href="https://www.behance.net/10936668574feb" target="_blank" class="cta-button">
+          <span class="cta-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+          </span>
+          <span class="cta-text">
+            <span class="cta-title">查看作品</span>
+            <span class="cta-subtitle">Behance Portfolio →</span>
+          </span>
+        </a>
+        
+        <div class="portfolio-header">
+          <span class="portfolio-title">火崽崽专项</span>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_01.jpg"><img src="./thumb/thumb_01.jpg" alt="火崽崽作品1" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_02.jpg"><img src="./thumb/thumb_02.jpg" alt="火崽崽作品2" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_03.jpg"><img src="./thumb/thumb_03.jpg" alt="火崽崽作品3" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_04.jpg"><img src="./thumb/thumb_04.jpg" alt="火崽崽作品4" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_05.jpg"><img src="./thumb/thumb_05.jpg" alt="火崽崽作品5" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_06.jpg"><img src="./thumb/thumb_06.jpg" alt="火崽崽作品6" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_07.jpg"><img src="./thumb/thumb_07.jpg" alt="火崽崽作品7" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_08.jpg"><img src="./thumb/thumb_08.jpg" alt="火崽崽作品8" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_09.jpg"><img src="./thumb/thumb_09.jpg" alt="火崽崽作品9" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_10.jpg"><img src="./thumb/thumb_10.jpg" alt="火崽崽作品10" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_11.jpg"><img src="./thumb/thumb_11.jpg" alt="火崽崽作品11" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_12.jpg"><img src="./thumb/thumb_12.jpg" alt="火崽崽作品12" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_13.jpg"><img src="./thumb/thumb_13.jpg" alt="火崽崽作品13" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_14.jpg"><img src="./thumb/thumb_14.jpg" alt="火崽崽作品14" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_15.jpg"><img src="./thumb/thumb_15.jpg" alt="火崽崽作品15" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_16.jpg"><img src="./thumb/thumb_16.jpg" alt="火崽崽作品16" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_17.jpg"><img src="./thumb/thumb_17.jpg" alt="火崽崽作品17" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="portfolio-item" onclick="openLightbox(this)" data-full="./images/img_18.jpg"><img src="./thumb/thumb_18.jpg" alt="火崽崽作品18" loading="lazy" onerror="this.style.display='none'" /></div>
+        </div>
+
+        <div class="portfolio-header">
+          <span class="portfolio-title">UI动效</span>
+        </div>
+
+        <div class="video-single">
+          <div class="video-wrapper">
+            <iframe id="ui-video-player" src="//player.bilibili.com/player.html?bvid=BV1k7XhBdEp9&page=1&high_quality=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"></iframe>
+          </div>
+          <div class="video-controls-row">
+            <button class="autoplay-btn" id="autoplay-btn" onclick="toggleAutoplay()">
+              <svg id="play-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pause-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <span id="autoplay-text">自动播放</span>
+            </button>
+            <div class="video-parts-nav" id="video-parts-nav">
+              <button class="part-btn active" onclick="switchPart(1)">P1</button>
+              <button class="part-btn" onclick="switchPart(2)">P2</button>
+              <button class="part-btn" onclick="switchPart(3)">P3</button>
+              <button class="part-btn" onclick="switchPart(4)">P4</button>
+              <button class="part-btn" onclick="switchPart(5)">P5</button>
+              <button class="part-btn" onclick="switchPart(6)">P6</button>
+              <button class="part-btn" onclick="switchPart(7)">P7</button>
+              <button class="part-btn" onclick="switchPart(8)">P8</button>
+              <button class="part-btn" onclick="switchPart(9)">P9</button>
+              <button class="part-btn" onclick="switchPart(10)">P10</button>
+              <button class="part-btn" onclick="switchPart(11)">P11</button>
+              <button class="part-btn" onclick="switchPart(12)">P12</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-header">
+          <span class="portfolio-title">CG短片</span>
+        </div>
+
+        <div class="videos-grid">
+          <div class="video-wrapper">
+            <iframe src="//player.bilibili.com/player.html?bvid=BV16pXhBpEx5&page=1&high_quality=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"></iframe>
+          </div>
+          <div class="video-wrapper">
+            <iframe src="//player.bilibili.com/player.html?bvid=BV1npXhBWEdr&page=1&high_quality=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"></iframe>
+          </div>
+          <div class="video-wrapper">
+            <iframe src="//player.bilibili.com/player.html?bvid=BV1P5XhBfEBM&page=1&high_quality=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+      <!-- BASIC INFO -->
+      <div class="card">
+        <div class="section-label">
+          <span class="dot"></span>
+          基本信息
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon primary">📱</div>
+          <div class="info-content">
+            <div class="info-label">电话 / 微信</div>
+            <div class="info-value">18831388323</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon blue">📍</div>
+          <div class="info-content">
+            <div class="info-label">当前城市</div>
+            <div class="info-value">北京</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon pink">🎂</div>
+          <div class="info-content">
+            <div class="info-label">年龄 / 性别</div>
+            <div class="info-value">29 岁 · 男</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon green">✦</div>
+          <div class="info-content">
+            <div class="info-label">求职状态</div>
+            <div class="info-value">在职 · 寻求机会</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="card">
+        <div class="section-label">
+          <span class="dot"></span>
+          教育背景
+        </div>
+        
+        <div class="info-item" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <div style="font-size:16px;font-weight:600;color:var(--text);">河北北方学院</div>
+          <div style="font-size:13px;color:var(--primary);font-weight:500;">视觉传达设计 · 本科</div>
+          <div style="font-size:12px;color:var(--muted);">2015 — 2019</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 · Chen Hao · 资深动态视觉设计师</p>
+  </footer>
+
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+  <div class="lightbox-loader" id="lightbox-loader"></div>
+  <img id="lightbox-img" src="" alt="大图预览" onload="onLightboxImgLoad()" />
+</div>
+
+<script>
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const loader = document.getElementById('lightbox-loader');
+
+  // Reset state
+  lightboxImg.classList.remove('loaded');
+  loader.style.display = 'block';
+
+  // Use high-res image from data-full attribute, fallback to current src
+  const highResSrc = el.getAttribute('data-full') || img.src;
+  lightboxImg.src = highResSrc;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function onLightboxImgLoad() {
+  document.getElementById('lightbox-loader').style.display = 'none';
+  document.getElementById('lightbox-img').classList.add('loaded');
+}
+
+function closeLightbox(e) {
+  // Don't close if clicking on the image itself
+  if (e && e.target.id === 'lightbox-img') return;
+  if (e && e.target.closest('.lightbox-close')) {
+    e.stopPropagation();
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+
+  // 等待动画完成后恢复滚动 + 清空图片
+  setTimeout(() => {
+    document.body.style.overflow = '';
+    document.getElementById('lightbox-img').src = '';
+    document.getElementById('lightbox-img').classList.remove('loaded');
+  }, 300);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox(e);
+});
+
+// 分P切换功能
+let autoplayEnabled = false;
+let autoSwitchTimer = null;
+
+function switchPart(pageNum) {
+  const iframe = document.getElementById('ui-video-player');
+  const nav = document.getElementById('video-parts-nav');
+  const buttons = nav.querySelectorAll('.part-btn');
+
+  // 更新iframe的src
+  iframe.src = `//player.bilibili.com/player.html?bvid=BV1k7XhBdEp9&page=${pageNum}&high_quality=1`;
+
+  // 更新按钮状态
+  buttons.forEach(function(btn) {
+    btn.classList.remove('active');
+  });
+  buttons[pageNum - 1].classList.add('active');
+}
+
+// 自动播放切换
+function toggleAutoplay() {
+  const btn = document.getElementById('autoplay-btn');
+  const playIcon = document.getElementById('play-icon');
+  const pauseIcon = document.getElementById('pause-icon');
+  const text = document.getElementById('autoplay-text');
+
+  if (autoplayEnabled) {
+    autoplayEnabled = false;
+    btn.classList.remove('playing');
+    playIcon.style.display = 'block';
+    pauseIcon.style.display = 'none';
+    text.textContent = '自动播放';
+    stopAutoSwitch();
+  } else {
+    autoplayEnabled = true;
+    btn.classList.add('playing');
+    playIcon.style.display = 'none';
+    pauseIcon.style.display = 'block';
+    text.textContent = '暂停';
+    startAutoSwitch();
+  }
+}
+
+// 停止自动切换
+function stopAutoSwitch() {
+  if (autoSwitchTimer) {
+    clearTimeout(autoSwitchTimer);
+    autoSwitchTimer = null;
+  }
+}
+
+// 开始自动切换轮次
+function startAutoSwitch() {
+  stopAutoSwitch();
+  scheduleNextSwitch();
+}
+
+// 定时切换下一P（每8秒一次）
+function scheduleNextSwitch() {
+  autoSwitchTimer = setTimeout(function() {
+    if (!autoplayEnabled) return;
+
+    var nav = document.getElementById('video-parts-nav');
+    var buttons = nav.querySelectorAll('.part-btn');
+    var activeBtn = nav.querySelector('.part-btn.active');
+    var currentIndex = Array.from(buttons).indexOf(activeBtn);
+    var nextIndex = (currentIndex + 1) % 12; // 12个分P循环
+
+    switchPart(nextIndex + 1);
+
+    // 继续安排下一次切换
+    if (autoplayEnabled) {
+      scheduleNextSwitch();
+    }
+  }, 8000); // 每8秒切换一次
+}
+</script>
+
+</body>
+</html>
